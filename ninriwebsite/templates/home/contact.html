@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}İletişim | NinRi Botanica{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-success">İletişim</h1>
+        <p class="text-muted">Soruların, önerilerin veya işbirliği taleplerin için bize ulaşabilirsin.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <!-- Contact Form -->
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Ad Soyad</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Adınızı girin" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-posta</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="ornek@mail.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Mesajınız</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 rounded-pill">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="text-center mt-5">
+        <h5 class="fw-bold">NinRi Botanica</h5>
+        <p class="text-muted mb-1">Ege Üniversitesi Teknoloji Geliştirme Bölgesi, İzmir</p>
+        <p class="mb-1">📞 +90 555 123 45 67</p>
+        <p>📧 info@ninribiotanica.com</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-light py-4 mt-5">
+    <div class="container text-center">
+        <p class="mb-1">&copy; 2025 NinRi Botanica</p>
+        <a href="{% url 'home:home' %}" class="text-success text-decoration-none">Ana Sayfa</a> |
+        <a href="#" class="text-success text-decoration-none">KVKK Politikası</a>
+    </div>
+</footer>
+{% endblock %}
+
+
+
+

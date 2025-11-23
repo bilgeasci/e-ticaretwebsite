@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5" style="max-width: 400px;">
+  <h2 class="mb-4 text-center">Giriş Yap</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="username" class="form-label">Kullanıcı Adı</label>
+      <input type="text" class="form-control" name="username" id="username" required>
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Şifre</label>
+      <input type="password" class="form-control" name="password" id="password" required>
+    </div>
+    <button type="submit" class="btn btn-dark w-100">Giriş Yap</button>
+    <p class="mt-2 text-center">Hesabınız yok mu? <a href="{% url 'accounts:register' %}">Kayıt Ol</a></p>
+  </form>
+</div>
+
+{% endblock %}

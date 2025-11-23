@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+  <h2 class="text-center mb-5 fw-bold">NinRi Botanica Koleksiyonu</h2>
+  <div class="row g-4">
+    {% for product in products %}
+    <div class="col-md-3 col-sm-6">
+      <div class="card shadow-sm border-0 rounded-3 h-100">
+        <img src="{% static product.image %}" class="card-img-top" alt="{{ product.name }}">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text text-muted">{{ product.price }}</p>
+          <form method="post" action="{% url 'cart:add_to_cart' product.id %}">
+           {% csrf_token %}
+            <button type="submit" class="btn btn-dark w-100">Sepete Ekle</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

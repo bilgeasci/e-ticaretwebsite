@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Toplam</th>
+            <th>Durum</th>
+            <th>Ödendi</th>
+            <th>Adres</th>
+            <th>Tarih</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tbody>
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.total_price }} ₺</td>
+        <!-- Status alanı -->
+        <td>{{ order.get_status_display }}</td>
+        <!-- Paid alanı -->
+        <td>{% if order.paid %}Evet{% else %}Hayır{% endif %}</td>
+        <td>{{ order.address }}</td>
+        <td>{{ order.created_at|date:"M. d, Y, h:i a" }}</td>
+    </tr>
+    {% endfor %}
+</tbody>
+    </tbody>
+</table>
+{% endblock %}

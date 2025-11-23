@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ana Sayfa{% endblock %}
+
+
+{% block content %}
+
+    <!-- Hero Section -->
+  <section class="position-relative overflow-hidden">
+  <video autoplay loop muted playsinline class="w-100" style="object-fit: cover; height: 75vh;">
+    <source src="{% static 'videos/ninri.mp4' %}" type="video/mp4">
+    Tarayıcınız video etiketini desteklemiyor.
+  </video>
+</section>
+
+
+    <!-- Feature Cards -->
+<div class="container mt-5">
+    <div
+ class="position-absolute top-50 start-50 translate-bottom text-center text-white"
+       style="background: rgba(228, 231, 230, 0); padding:1rem; border-radius:1rem;">
+    <h1 class="display-4 fw-bold">Doğadan Teninize</h1>
+    <p class="lead">Vegan balmlar, bitkisel parfümler ve doğanın özünü taşıyan ürünler.</p>
+    <a href="/products/" class="btn btn-outline-light btn-lg mt-3">Koleksiyonu Keşfet</a>
+</div>
+    <div class="row text-center mt-5">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="{% static 'images/nature.jpg' %}" class="card-img-top rounded-top" alt="Doğal İçerikler">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Doğal İçerikler</h5>
+                    <p class="card-text">Bitkisel özler ve vegan formüllerle doğadan gelen saflık.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="{% static 'images/aroma.jpg' %}" class="card-img-top rounded-top" alt="Koku Bilimi">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Koku Bilimi</h5>
+                    <p class="card-text">Duygulara dokunan notalarla özel esans deneyimi.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="{% static 'images/handmade.jpg' %}" class="card-img-top rounded-top" alt="El Yapımı">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">El Yapımı</h5>
+                    <p class="card-text">Her ürün özenle, tek tek hazırlanır. Sanat, doğayla buluşur.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Contact Section -->
+       <section class="container py-5">
+
+
+        <div class="text-center mb-5">
+            <h5 class="fw-bold text-success">İletişim</h5>
+            <p class="text-muted">Soruların, önerilerin veya işbirliği taleplerin için bize ulaşabilirsin.</p>
+            <a href="{% url 'home:contact' %}" class="btn btn-success mt-3">Bize Ulaş</a>
+        </div>
+    
+        </section>
+
+
+
+{% endblock %}

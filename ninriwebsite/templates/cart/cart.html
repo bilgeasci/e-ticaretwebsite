@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Sepetim</h2>
+
+<table class="table">
+<thead>
+<tr>
+<th>Ürün</th>
+<th>Adet</th>
+<th>Fiyat</th>
+<th>Alt Toplam</th>
+<th>İşlem</th>
+</tr>
+</thead>
+<tbody>
+{% for item in cart_items %}
+<tr data-price="{{ item.product.price }}" data-product-id="{{ item.product.id }}">
+<td>{{ item.product.name }}</td>
+<td>
+  <input type="number" class="form-control cart-quantity-input" value="{{ item.quantity }}" min="1">
+</td>
+<td>{{ item.product.price }} ₺</td>
+<td class="subtotal-cell">{{ item.subtotal }} ₺</td>
+<td>
+  <form method="post" action="{% url 'cart:remove_from_cart' item.product.id %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+  </form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<p class="fw-bold">Toplam: <span id="cart-total">{{ total }} ₺</span></p>
+
+<script>
+document.querySelectorAll('.cart-quantity-input').forEach(input => {
+    input.addEventListener('input', function() {
+        const row = this.closest('tr');
+        const price = parseFloat(row.dataset.price);
+        const quantity = parseInt(this.value);
+        const productId = row.dataset.productId;
+        const subtotalCell = row.querySelector('.subtotal-cell');
+
+        // Alt toplam
+        subtotalCell.textContent = (price * quantity).toFixed(2) + ' ₺';
+
+        // Toplam
+        let total = 0;
+        document.querySelectorAll('.subtotal-cell').forEach(cell => {
+            total += parseFloat(cell.textContent.replace(' ₺',''));
+        });
+        document.getElementById('cart-total').textContent = total.toFixed(2) + ' ₺';
+
+        // Backend session'ı güncelle
+        fetch(`/cart/update/${productId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: 'quantity=' + quantity
+        })
+        .then(() => {
+            // Navbar badge güncelle
+            fetch('/cart/count/')
+            .then(response => response.json())
+            .then(data => {
+                const badge = document.querySelector('#cart-badge');
+                if (badge) badge.textContent = data.count;
+            });
+        });
+    });
+});
+</script>
+{% if user.is_authenticated %}
+  <a href="{% url 'cart:checkout' %}" class="btn btn-success w-100 mt-3">Ödeme Yap</a>
+  <a href="{% url 'products:product_list' %}" class="btn btn-success mt-3">Alışverişe Devam Et</a>
+{% else %}
+  <p class="text-center mt-3">Ödeme yapmak için <a href="{% url 'accounts:login' %}">giriş yapmalısınız</a>.</p>
+  <a href="{% url 'products:product_list' %}" class="btn btn-success mt-3">Alışverişe Devam Et</a>
+{% endif %}
+
+
+{% endblock %}
+
